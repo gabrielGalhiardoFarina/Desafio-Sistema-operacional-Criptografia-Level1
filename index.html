@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <label for="">Digite uma palavra para criptografar</label>
+    <input type="text" id="input_msg_para_criptografar" placeholder="Digite aqui">
+    <br><br>
+    <button onclick="criptografar()">Criptografar</button>
+    <br><br>
+    <div id="msg"></div>
+    <br><br>
+    <label for="">Campo com censura</label>
+    <input type="text" oninput="escrever(this)" placeholder="Não escreva melancia">
+    <div id="msg_campo"></div>
+</body>
+<script>
+    function criptografar() {
+
+        let msgParaCriptografar = input_msg_para_criptografar.value;
+        let contador = 0
+        let msgCriptografada = []
+        let letras = msgParaCriptografar.split("");
+
+
+        for (let index = 0; index < letras.length; index++) {
+            contador += 1
+            msgCriptografada[index] = letras[index]
+
+            if (contador == 3) {
+                msgCriptografada[index] = letras[index - 1]
+                msgCriptografada[index - 1] = letras[index]
+                contador = 0
+            }
+
+        }
+        console.log(msgCriptografada)
+        msgCriptografada.reverse()
+        console.log(msgCriptografada)
+
+        let codigoDaLetra = []
+
+        for (let index = 0; index < letras.length; index++) {
+            codigoDaLetra[index] = (msgCriptografada[index].charCodeAt(0) + 7);
+        }
+
+        console.log(codigoDaLetra)
+        let codigoBinarioPorLetra = []
+        for (let index = 0; index < letras.length; index++) {
+            codigoBinarioPorLetra[index] = codigoDaLetra[index].toString(2)
+        }
+
+
+        console.log(`O valor em binario é: ` + codigoBinarioPorLetra)
+
+        msg.innerHTML = `${codigoBinarioPorLetra.join(' | ')}`
+    }
+
+
+
+
+    function escrever(campo) {
+        let textoDigitado = campo.value;
+
+        textoLimpo = campo.value.replace(/melancia/gi, "*****");
+        campo.value = textoLimpo;
+        textoDigitado = textoLimpo
+
+        msg_campo.innerHTML = textoDigitado;
+    }
+</script>
+
+</html>
